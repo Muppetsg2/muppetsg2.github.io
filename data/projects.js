@@ -32,7 +32,7 @@
             // - {ext} (".exe", from the url)
             // - {size} ("28.9 MB", read by the page itself – files on this site and GitHub release files: github.com/<user>/<repo>/releases/latest/download/<file>)
             { label: "Android", note: "Google Play", url: "https://play.google.com/store/apps/details?id=com.companyName.GameId", kind: "store", primary: true },
-            { label: "Windows 64-bit", note: ".exe · 30 MB", url: "Downloads/ExeFile.exe", kind: "download" },
+            { label: "Windows 64-bit", note: ".exe · 30 MB", url: "downloads/ExeFile.exe", kind: "download" },
         ],
         info: { engine: "Unity", "version.pc": "1.5.0", "version.android": "1.5.9" },  // table on the subpage – any key-value pair can be entered
         role: "",                                                                      // Optional, your role, e.g., "Gameplay Programmer" (leave empty if none)
@@ -512,8 +512,8 @@ export const projects = [
         cover: "assets/img/projects/shooter-cover.webp",
         trailer: "https://www.youtube.com/watch?v=d_IHK5qQBHs",
         links: [
-            { label: "Windows 64-bit", note: "{ext} · {size}", url: "Downloads/Shooter 1.5.0 x64.exe", kind: "download", primary: true },
-            { label: "Windows 32-bit", note: "{ext} · {size}", url: "Downloads/Shooter 1.5.0 x32.exe", kind: "download" },
+            { label: "Windows 64-bit", note: "{ext} · {size}", url: "downloads/Shooter 1.5.0 x64.exe", kind: "download", primary: true },
+            { label: "Windows 32-bit", note: "{ext} · {size}", url: "downloads/Shooter 1.5.0 x32.exe", kind: "download" },
             { label: "Android", note: "Google Play", url: "https://play.google.com/store/apps/details?id=com.Muppetsg2.Shooter", kind: "store" }
         ],
         info: {
@@ -586,31 +586,34 @@ export const projects = [
             "A platforming adventure inspired by the videos created by [**MaiPa**](https://www.youtube.com/@maipa01).",
             "This is my first game made with Unity!"
         ],
-        tags: ["Unity", "Platformer", "Team", "Windows", "Android", "Google Play", "C#"],
+        tags: ["Unity", "Platformer", "Team", "Windows", "MacOS", "Linux", "Android", "Google Play", "C#"],
         icon: "assets/img/projects/the-wizards-icon.webp",
         cover: "assets/img/projects/the-wizards-cover.webp",
         trailer: "https://www.youtube.com/watch?v=xD1GqSaPBaw",
         links: [
-            { label: "Windows 64-bit", note: "{ext} · {size}", url: "Downloads/The Wizards 3.2b x64.exe", kind: "download", primary: true },
-            { label: "Windows 32-bit", note: "{ext} · {size}", url: "Downloads/The Wizards 3.2b x32.exe", kind: "download" },
+            { label: "Windows 64-bit", note: "{ext} · {size}", url: "downloads/TheWizards_3.4a_windows_x86_64.exe", kind: "download", primary: true },
+            { label: "Windows 32-bit", note: "{ext} · {size}", url: "downloads/TheWizards_3.4a_windows_x86.exe", kind: "download" },
+			{ label: "Windows arm64", note: "{ext} · {size}", url: "downloads/TheWizards_3.4a_windows_arm64.exe", kind: "download" },
+			{ label: "MacOS", note: "{ext} · {size}", url: "downloads/TheWizards_3.4a_macOS.tar.gz", kind: "download" },
+			{ label: "Linux 64-bit", note: "{ext} · {size}", url: "downloads/TheWizards_3.4a_linux_x86_64.tar.xz", kind: "download" },
             { label: "Android", note: "Google Play", url: "https://play.google.com/store/apps/details?id=com.MAIPA.INC.Muppetsg2Company.TheWizards", kind: "store" }
         ],
         info: {
             engine: "Unity",
             language: "C#",
-            "version.windows": "3.2b",
-            "version.android": "3.2c"
+            version: "3.4a"
         },
-        role: "Level Designer, UI Designer & Google Play Games Integration",
+        role: "Level Designer, UI Designer, Game Porting Engineer & Google Play Games Integration",
         team: [
-            { name: "Patryk Antosik", role: "Gameplay Programmer" }
+            { name: "Patryk Antosik", role: "Game Designer & Gameplay Programmer" }
         ],
         features: [
             { title: "Four Wizards", icon: "wand", text: "Play as one of four unique wizards." },
             { title: "Event-Themed Levels", icon: "calendar", text: "Complete special levels themed around events." },
+			{ title: "Multi-Platform Support", icon: "devices", text: "Play on Windows, Linux, MacOS, and Android." },
             { title: "Google Play Games Integration", icon: "googlePlayGames", text: "Unlock achievements as you complete levels." }
         ],
-        updated: "2026-03-11"
+        updated: "2026-12-02"
     },
 
     /* ---------- Apps (type: "app") ---------- */

@@ -8,6 +8,7 @@
 
 export const socials = [
     { name: "GitHub", handle: "Muppetsg2", url: "https://github.com/Muppetsg2", icon: "github", header: true },
+	{ name: "Discord", handle: "muppetsg2", url: "https://discord.com/users/438352501624930314", icon: "discord" },
     { name: "LinkedIn", handle: "Marceli Antosik", url: "https://www.linkedin.com/in/marceli-antosik/", icon: "linkedin" },
     { name: "Email", handle: "muppetsg2@gmail.com", url: "mailto:muppetsg2@gmail.com", icon: "mail" },
     { name: "itch.io", handle: "muppetsg2", url: "https://muppetsg2.itch.io/", icon: "itch", header: true },
