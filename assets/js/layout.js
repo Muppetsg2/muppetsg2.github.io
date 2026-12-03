@@ -60,6 +60,7 @@ export function renderHeader() {
         <div class="nav-menu" id="nav-menu">
             <div class="nav-links">
                 <a href="index.html#projects">Projects</a>
+                <a href="index.html#theses">Theses</a>
                 <a href="index.html#about">About</a>
                 <a href="index.html#contact">Contact</a>
             </div>

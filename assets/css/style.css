@@ -2005,3 +2005,892 @@ a.tag-link:hover {
     opacity: 1;
   }
 }
+
+/* ---------- Teams: logo, link within the project, links to individuals ---------- */
+.team-logo {
+  flex: none;
+  width: 112px;
+  height: 112px;
+  border-radius: 28px;
+  object-fit: cover;
+}
+
+.team-logo.is-initials {
+  display: grid;
+  place-items: center;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  color: var(--code-keyword);
+  font-family: var(--font-mono);
+  font-size: 32px;
+  font-weight: 500;
+}
+
+.team-logo.is-small {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.team-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-2);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.team-link:hover {
+  border-color: var(--accent);
+}
+
+.team-link-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.team-link strong {
+  display: block;
+}
+
+.team-link small {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.team-link:hover .arrow {
+  transform: translateX(3px);
+}
+
+.info-table dd a {
+  color: var(--accent);
+}
+
+.person-link {
+  color: inherit;
+  text-decoration-color: var(--border-2);
+  text-underline-offset: 3px;
+}
+
+.person-link:hover {
+  color: var(--accent);
+}
+
+.person-link .icon {
+  margin-left: 5px;
+  vertical-align: -2px;
+  opacity: 0.7;
+}
+
+/* ---------- Team page ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.team-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+  margin: 16px 0 28px;
+}
+
+.team-head h1 {
+  margin: 4px 0 12px;
+  font-size: clamp(40px, 6vw, 64px);
+}
+
+.team-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stat {
+  padding: 6px 12px;
+  border: 1px solid var(--border-2);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.stat b {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.stat.is-alias {
+  border-color: var(--accent-2);
+  color: var(--accent-2);
+}
+
+.team-text {
+  max-width: 780px;
+}
+
+.team-block {
+  margin-top: 48px;
+}
+
+.members {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 16px;
+}
+
+.member {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.member.is-me .avatar {
+  background: var(--grad);
+  color: var(--on-grad);
+}
+
+.member p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.me-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.member .member-count {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+}
+
+/* “Who made what” table – scrolls horizontally on narrow screens */
+.lineup {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.lineup table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.lineup th,
+.lineup td {
+  padding: 12px 16px;
+  border-bottom: 1px dashed var(--border);
+  text-align: center;
+}
+
+.lineup tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.lineup tbody th {
+  text-align: left;
+  white-space: nowrap;
+}
+
+.lineup thead th {
+  min-width: 130px;
+  vertical-align: bottom;
+}
+
+.lineup thead img {
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 8px;
+  border-radius: 10px;
+}
+
+.lineup thead a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.lineup thead a:hover {
+  color: var(--accent);
+}
+
+.lineup thead small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--accent-2);
+}
+
+.dot-on,
+.dot-off {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.dot-on {
+  background: var(--grad);
+}
+
+.dot-off {
+  border: 1px dashed var(--border-2);
+}
+
+.lineup td.is-gap {
+  background: color-mix(in srgb, var(--accent-2) 7%, transparent);
+}
+
+@media (max-width: 560px) {
+  .team-head {
+    gap: 18px;
+  }
+
+  .team-head .team-logo {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    font-size: 22px;
+  }
+}
+
+/* ---------- Theses: "Theses" section on the main page ---------- */
+.thesis-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.thesis-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.thesis-card .card-media {
+  aspect-ratio: auto;
+  min-height: 300px;
+}
+
+.thesis-card .card-body {
+  gap: 12px;
+  padding: 32px;
+}
+
+.thesis-play {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--grad);
+  color: var(--on-grad);
+  box-shadow: 0 14px 44px var(--shadow-strong);
+  transition: transform 0.18s;
+}
+
+.thesis-card:hover .thesis-play {
+  transform: scale(1.08);
+}
+
+/* Round “BSc” / “MSc” stamp */
+.degree-stamp {
+  position: absolute;
+  z-index: 2;
+  right: 18px;
+  top: 18px;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--grad);
+  color: var(--on-grad);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  rotate: -12deg;
+  outline: 2px dashed var(--on-grad-muted);
+  outline-offset: -7px;
+  box-shadow: 0 10px 30px var(--shadow-strong);
+}
+
+.thesis-meta {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.thesis-meta b {
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.clamp-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -line-clamp: 3;
+  overflow: hidden;
+}
+
+.lock-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .thesis-card {
+    grid-template-columns: 1fr;
+  }
+
+  .thesis-card .card-media {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+
+  .thesis-card .card-body {
+    padding: 24px;
+  }
+}
+
+/* ---------- Thesis subpage ---------- */
+.degree-stamp.is-large {
+  position: static;
+  flex: none;
+  width: 88px;
+  height: 88px;
+  font-size: 24px;
+}
+
+.thesis-head {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+
+.thesis-head > div {
+  min-width: 0;
+}
+
+.detail-head .thesis-title {
+  font-size: clamp(28px, 4.5vw, 46px);
+}
+
+.title-pl {
+  margin: -6px 0 14px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.thesis-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--media-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.chapter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.chapter code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.chapter:hover,
+.chapter.is-on {
+  border-color: var(--accent);
+}
+
+.abstract-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.abstract-head .eyebrow {
+  margin: 0;
+}
+
+.lang-tabs {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--border-2);
+  border-radius: 999px;
+}
+
+.lang-tabs button {
+  min-height: 32px;
+  padding: 0 14px;
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.lang-tabs button[aria-selected="true"] {
+  background: var(--grad);
+  color: var(--on-grad);
+}
+
+/* Abstract in a frame with a colored strip on the left */
+.abstract {
+  position: relative;
+  padding: 28px 30px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.abstract::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 24px;
+  bottom: 24px;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--grad);
+}
+
+.detail-text .abstract p.keywords {
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.keywords b {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.request-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 6px;
+  padding: 16px;
+  border: 1px dashed var(--border-2);
+  border-radius: 14px;
+}
+
+.request-box p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.request-box .icon {
+  vertical-align: -3px;
+}
+
+.related {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  text-decoration: none;
+}
+
+a.related:hover {
+  border-color: var(--accent);
+}
+
+.related + .related {
+  margin-top: 10px;
+}
+
+.related-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.related img,
+.related-icon {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.related-icon {
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.related strong {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.related small {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  .abstract {
+    padding: 22px 20px 18px;
+  }
+
+  .degree-stamp.is-large {
+    width: 64px;
+    height: 64px;
+    font-size: 18px;
+  }
+}
+
+/* ---------- Project -> thesis ---------- */
+.degree-stamp.is-small {
+  position: static;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  font-size: 14px;
+  rotate: none;
+  outline-offset: -5px;
+  box-shadow: none;
+}
+
+/* ---------- Skills: link in the toolbox and the skills.html page ---------- */
+.toolbox-more {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--code-string);
+  text-decoration: none;
+}
+
+.toolbox-more span {
+  color: var(--code-comment);
+}
+
+.toolbox-more:hover {
+  text-decoration: underline;
+}
+
+.skills-head {
+  max-width: 760px;
+  margin: 16px 0 20px;
+}
+
+.skills-head h1 {
+  margin: 4px 0 12px;
+  font-size: clamp(36px, 6vw, 60px);
+}
+
+.level-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: 36px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.level-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  align-items: start;
+  gap: 24px;
+}
+
+.skill-group {
+  padding: 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.skill-group h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+}
+
+.skill-group h2 .icon {
+  color: var(--accent);
+}
+
+.skill-group-note {
+  margin: 4px 0 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.skill-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px dashed var(--border);
+}
+
+.skill-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.skill-name small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.pips {
+  flex: none;
+  display: inline-flex;
+  gap: 4px;
+}
+
+.pips i {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--border-2);
+  border-radius: 50%;
+  background: var(--surface-2);
+}
+
+.pips i.is-on {
+  border: 0;
+  background: var(--grad);
+}
+
+.used-in {
+  flex: none;
+  min-width: 92px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-align: right;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a.used-in:hover {
+  text-decoration: underline;
+}
+
+.used-in.is-none {
+  color: var(--muted);
+  opacity: 0.6;
+}
+
+.skill-label {
+  flex: none;
+  padding: 3px 10px;
+  border: 1px solid var(--border-2);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .skill-group {
+    padding: 20px;
+  }
+  
+  .used-in {
+    min-width: 0;
+  }
+}
+
+/* ---------- SHA-256 below the download buttons ---------- */
+.file-hash {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: -4px;
+  padding: 0 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.file-hash[hidden] {
+  display: none;
+}
+
+.file-hash-label {
+  flex: none;
+  font-size: 11px;
+  color: var(--text-2);
+}
+
+.file-hash code {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hash-copy {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  background: none;
+  border: 1px solid var(--border-2);
+  border-radius: 999px;
+  color: var(--text-2);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.hash-copy:hover {
+  border-color: var(--accent);
+}
+
+.hash-copy.is-done {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- Hobbies in the About section ---------- */
+.hobbies-title {
+  margin: 28px 0 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.hobbies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hobbies li,
+.hobbies a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hobbies li {
+  padding: 8px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  border-radius: 999px;
+  font-size: 15px;
+  color: var(--text-2);
+}
+
+.hobbies li:has(a) {
+  padding: 0;
+}
+
+.hobbies a {
+  padding: 8px 14px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.hobbies li:has(a):hover {
+  border-color: var(--accent);
+}
+
+.hobbies a .icon {
+  color: var(--accent);
+}

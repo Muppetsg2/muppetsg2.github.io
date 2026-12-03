@@ -82,6 +82,7 @@ const PATHS = {
     terminal: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9l4 3-4 3M12 15h6"/>',
     undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
     image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.5"/><path d="M21 16l-5-5L5 20"/>',
+    code: '<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>',
 };
 
 /** Returns the <svg> code. name – name from the list above, size – size in px, extraClass – additional class. */

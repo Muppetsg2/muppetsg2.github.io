@@ -57,3 +57,8 @@ export function countTags(projects) {
 export function projectUrl(p) {
     return `project.html?id=${encodeURIComponent(p.id)}`;
 }
+
+/** URL of the thesis webpage. */
+export function thesisUrl(t) {
+    return `thesis.html?id=${encodeURIComponent(t.id)}`;
+}

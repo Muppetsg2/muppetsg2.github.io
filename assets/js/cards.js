@@ -5,9 +5,9 @@
 */
 
 import { icon, LINK_ICONS } from "./icons.js";
-import { esc, href, targetAttrs, parseVideo, projectUrl } from "./utils.js";
+import { esc, href, targetAttrs, parseVideo, projectUrl, thesisUrl } from "./utils.js";
 import { inlineText } from "./richtext.js";
-import { typeOf, TYPE_NAMES } from "./catalog.js";
+import { typeOf, TYPE_NAMES, findEntry } from "./catalog.js";
 
 /** Clickable tag */
 export function tagButton(tag, activeTag, count) {
@@ -138,4 +138,39 @@ export function miniCard(p) {
         ${image ? `<img src="${href(image)}" alt="" loading="lazy">` : `<span class="mini-placeholder">${esc(p.title.slice(0, 2))}</span>`}
         <span class="mini-text"><strong>${esc(p.title)}</strong><small>${esc((p.tags || []).slice(0, 3).join(" · "))}</small></span>
     </a>`;
+}
+
+/* ---------- Thesis record (section "Theses") ---------- */
+
+/** Academic degrees: abbreviation on the stamp and full name above the title. */
+export const DEGREES = {
+    bsc: { short: "BSc", name: "Engineering thesis" },
+    msc: { short: "MSc", name: "Master's thesis" },
+};
+
+export function thesisCard(t) {
+    const degree = DEGREES[t.degree] || { short: "", name: "Thesis" };
+    const url = thesisUrl(t);
+    const project = (t.related || []).map((r) => typeof r === "string" && findEntry(r)).find(Boolean);
+    const demo = t.video ? " & demo" : "";
+
+    return `
+    <article class="card thesis-card">
+        <a class="card-media" href="${url}" aria-label="${esc(t.title)} – abstract${demo}">
+            ${t.video?.poster ? `<img src="${href(t.video.poster)}" alt="" loading="lazy">` : `<div class="media-placeholder"><span>${degree.name}</span></div>`}
+            ${t.video ? `<span class="badge badge-dark">${icon("play", 11)} demo video</span><span class="thesis-play" aria-hidden="true">${icon("play", 28)}</span>` : ""}
+            <span class="degree-stamp" aria-hidden="true">${degree.short}</span>
+        </a>
+        <div class="card-body">
+            <p class="thesis-meta"><b>${degree.name.toLowerCase()}</b>${t.year ? ` · ${esc(t.year)}` : ""}</p>
+            <h3 class="card-title is-small"><a href="${url}">${esc(t.title)}</a></h3>
+            <p class="card-text is-muted clamp-3">${inlineText(t.abstract.en[0])}</p>
+            <div class="tag-list is-static">${(t.tags || []).map((tag) => `<span class="tag">${esc(tag)}</span>`).join("")}</div>
+            <p class="lock-note">${icon("shield", 14)} full text not public · abstract${t.video ? " + demo" : ""} only</p>
+            <div class="card-actions">
+                <a class="btn btn-secondary btn-small" href="${url}">Abstract${demo} ${icon("arrowRight", 16, "arrow")}</a>
+                ${project ? `<a class="btn btn-ghost btn-small" href="${projectUrl(project)}">${icon("link", 14)} ${esc(project.title)}</a>` : ""}
+            </div>
+        </div>
+    </article>`;
 }

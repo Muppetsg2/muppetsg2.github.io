@@ -6,14 +6,16 @@
 
 import { findEntry, typeOf, TYPE_NAMES } from "./catalog.js";
 import { privacyPolicies } from "../../data/privacy.js";
+import { theses } from "../../data/theses.js";
 import { renderHeader, renderFooter } from "./layout.js";
-import { tagList, primaryLink } from "./cards.js";
+import { tagList, primaryLink, DEGREES } from "./cards.js";
 import { codeWindow, addCopyButtons } from "./code.js";
 import { icon, LINK_ICONS } from "./icons.js";
-import { esc, href, targetAttrs, parseVideo } from "./utils.js";
+import { esc, href, targetAttrs, parseVideo, thesisUrl } from "./utils.js";
 import { richText, inlineText } from "./richtext.js";
 import { showUpdated } from "./updated.js";
-import { noteNow, fillDownloadNotes } from "./downloads.js";
+import { noteNow, fillDownloadNotes, fillDownloadHashes } from "./downloads.js";
+import { findTeam, teamUrl, teamLogo, personName } from "./teams.js";
 
 const id = new URLSearchParams(location.search).get("id");
 const project = findEntry(id); // a game, an app or a library
@@ -85,14 +87,20 @@ function renderProject(p) {
             <a class="btn-download${l === mainLink ? " is-primary" : ""}" href="${href(l.url)}"${targetAttrs(l.url)}>
                 <span><strong>${esc(l.label)}</strong>${l.note ? `<small data-note="${esc(l.note)}" data-url="${esc(l.url)}">${esc(noteNow(l.note, l.url))}</small>` : ""}</span>
                 ${icon(LINK_ICONS[l.kind] || "external", 20, "arrow")}
-            </a>`
+            </a>
+            <div class="file-hash" data-url="${esc(l.url)}"${l.sha256 ? ` data-sha256="${esc(l.sha256)}"` : ""} hidden></div>`
         )
         .join("")
     : `<p class="muted">No downloads available right now.</p>`;
+	
+    const teamPage = findTeam(p.info?.team);
 
     const info = p.info
     ? `<dl class="info-table" id="project-info">${Object.entries(p.info)
-        .map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
+        .map(([k, v]) => {
+          const value = k === "team" && teamPage ? `<a href="${teamUrl(teamPage)}">${esc(v)}</a>` : esc(v);
+          return `<div><dt>${esc(k)}</dt><dd>${value}</dd></div>`;
+        })
         .join("")}</dl>`
     : "";
 
@@ -113,18 +121,41 @@ function renderProject(p) {
         </section>`
     : "";
 
-    const team = p.role || p.team?.length
+    const teamLink = teamPage
+    ? `<a class="team-link" href="${teamUrl(teamPage)}">
+         ${teamLogo(teamPage, "is-small")}
+         <span class="team-link-text"><strong>${esc(p.info.team)}</strong><small>${p.info.team === teamPage.name ? "team page" : `part of ${esc(teamPage.name)}`}</small></span>
+         ${icon("arrowRight", 16, "arrow")}
+       </a>`
+    : "";
+
+    const team = p.role || p.team?.length || teamLink
     ? `<div class="panel">
         ${p.role ? `<h2 class="panel-title">My role</h2><p>${esc(p.role)}</p>` : ""}
+        ${p.team?.length || teamLink ? `<h2 class="panel-title">Team</h2>${teamLink}` : ""}
         ${
             p.team?.length
-            ? `<h2 class="panel-title">Team</h2><dl class="info-table is-plain">${p.team
-                .map((m) => `<div><dt>${esc(m.name)}</dt><dd>${esc(m.role)}</dd></div>`)
+            ? `<dl class="info-table is-plain">${p.team
+                .map((m) => `<div><dt>${personName(m.name)}</dt><dd>${esc(m.role)}</dd></div>`)
                 .join("")}</dl>`
             : ""
         }
         </div>`
     : "";
+
+    const thesisLinks = theses
+    .filter((t) => (t.related || []).includes(p.id))
+    .map((t) => {
+        const degree = DEGREES[t.degree] || { short: "", name: "Thesis" };
+        return `
+        <a class="related" href="${thesisUrl(t)}">
+            <span class="degree-stamp is-small" aria-hidden="true">${degree.short}</span>
+            <span class="related-text"><strong>${esc(t.title)}</strong><small>${degree.name.toLowerCase()}</small></span>
+            ${icon("arrowRight", 16, "arrow")}
+        </a>`;
+    })
+    .join("");
+    const thesisPanel = thesisLinks ? `<div class="panel"><h2 class="panel-title">Thesis</h2>${thesisLinks}</div>` : "";
 
     main.innerHTML = `
     <div class="container detail">
@@ -158,11 +189,13 @@ function renderProject(p) {
                     ${policyLink}
                 </div>
                 ${team}
+                ${thesisPanel}
             </aside>
         </div>
     </div>`;
 
     fillDownloadNotes(main);
+    fillDownloadHashes(main);
     showUpdated(p.updated);
     addCopyButtons(main); // "Copy" buttons on the library examples
 }

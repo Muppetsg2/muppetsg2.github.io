@@ -28,14 +28,17 @@
             // kind: download | itch | web | source | store | external – chooses icon
             //       itch = page on itch.io, web = game playable in the browser (both get a quick button on the card)
             // primary: true – main button on the “Highlights” tab
+            // sha256: a file shortcut under a button, labeled "Copy"; files from a GitHub release get this automatically
             // note may use:
             // - {ext} (".exe", from the url)
             // - {size} ("28.9 MB", read by the page itself – files on this site and GitHub release files: github.com/<user>/<repo>/releases/latest/download/<file>)
             { label: "Android", note: "Google Play", url: "https://play.google.com/store/apps/details?id=com.companyName.GameId", kind: "store", primary: true },
-            { label: "Windows 64-bit", note: ".exe · 30 MB", url: "downloads/ExeFile.exe", kind: "download" },
+            { label: "Windows 64-bit", note: ".exe · 30 MB", url: "downloads/ExeFile.exe", kind: "download", sha256: "1sadasddddsasq111" },
         ],
-        info: { engine: "Unity", "version.pc": "1.5.0", "version.android": "1.5.9" },  // table on the subpage – any key-value pair can be entered
-        role: "",                                                                      // Optional, your role, e.g., "Gameplay Programmer" (leave empty if none)
+        // Table on the subpage – any key-value pair can be entered.
+        // The "team" key links the project to the specified team and makes it appear on that team's page.
+        info: { engine: "Unity", "version.pc": "1.5.0", "version.android": "1.5.9", team: "Cool Team Name" },
+        role: "",  // Optional, your role, e.g., "Gameplay Programmer" (leave empty if none)
         team: [
             // Optional – the OTHER people on the team (you are already shown under "My role")
             // Role names: job titles ("Programmer", "Designer", "Artist"), "A & B" for two, "A, B & C" for more
@@ -469,7 +472,8 @@ export const projects = [
             engine: "Unity",
             language: "C#",
             genre: "Party",
-            version: "2.4d"
+            version: "2.4d",
+            team: "MAIPA.INC & Muppetsg2"
         },
         role: "UI Designer, VFX Artist & Data Curator",
         team: [
@@ -512,8 +516,21 @@ export const projects = [
         cover: "assets/img/projects/shooter-cover.webp",
         trailer: "https://www.youtube.com/watch?v=d_IHK5qQBHs",
         links: [
-            { label: "Windows 64-bit", note: "{ext} · {size}", url: "downloads/Shooter 1.5.0 x64.exe", kind: "download", primary: true },
-            { label: "Windows 32-bit", note: "{ext} · {size}", url: "downloads/Shooter 1.5.0 x32.exe", kind: "download" },
+            {
+                label: "Windows 64-bit",
+                note: "{ext} · {size}",
+                url: "downloads/Shooter 1.5.0 x64.exe",
+                kind: "download",
+                primary: true,
+                sha256: "1d8b7496a23c79cf7b281bd00de3ca7b9782a64b13f5d67efaf5e031b0b86372"
+            },
+            {
+                label: "Windows 32-bit",
+                note: "{ext} · {size}",
+                url: "downloads/Shooter 1.5.0 x32.exe",
+                kind: "download",
+                sha256: "87095c5d3824df78a451328d5b1574f005cc7e95f23ed150ac6d626ea7ad83f0"
+            },
             { label: "Android", note: "Google Play", url: "https://play.google.com/store/apps/details?id=com.Muppetsg2.Shooter", kind: "store" }
         ],
         info: {
@@ -559,7 +576,8 @@ export const projects = [
             engine: "Unity",
             language: "C#",
             genre: "Space Shooter",
-            version: "1.5.3"
+            version: "1.5.3",
+            team: "MAIPA.INC & Muppetsg2"
         },
         role: "Level Designer, UI Designer & Google Play Games Integration",
         team: [
@@ -601,7 +619,8 @@ export const projects = [
         info: {
             engine: "Unity",
             language: "C#",
-            version: "3.4a"
+            version: "3.4a",
+            team: "MAIPA.INC & Muppetsg2"
         },
         role: "Level Designer, UI Designer, Game Porting Engineer & Google Play Games Integration",
         team: [

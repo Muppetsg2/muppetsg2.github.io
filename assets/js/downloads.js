@@ -1,22 +1,29 @@
 /*
-   ==================================================================================================
-   {ext} i {size} w notatkach przycisków pobierania.
+   ======================================================================================================================
+   {ext} and {size} in download button notes.
 
-   W data/projects.js piszesz np.:
-   { label: "Windows 64-bit", note: "{ext} · {size}", url: "Downloads/Gra.exe", kind: "download" }
-   a strona pokaże ".exe · 28.9 MB" – po podmianie pliku nic nie poprawiasz ręcznie.
+   In data/projects.js, you might write, for example:
+   { label: "Windows 64-bit", note: "{ext} · {size}", url: "Downloads/Game.exe", kind: "download" }
+   The page will then display ".exe · 28.9 MB" – and if you replace the file, you don’t need to make any manual updates.
 
-   {ext}  – brane z końca adresu, działa dla każdego linku.
-   {size} – odczytywane z serwera, działa dla:
-            • plików na Twojej stronie (np. "Downloads/…")      → zapytanie HEAD
-            • plików z releasu na GitHubie:
-              https://github.com/<login>/<repo>/releases/latest/download/<plik>
-              https://github.com/<login>/<repo>/releases/download/<tag>/<plik>
-                                                                → API GitHuba
-            Inne strony nie pozwalają przeglądarce czytać swoich plików (CORS),
-            więc tam {size} po prostu znika – razem ze swoim " · ".
-   ==================================================================================================
+   {ext}  – derived from the end of the URL; works for any link.
+   {size} – retrieved from the server; works for:
+            • files hosted on your own site (e.g., "Downloads/…") → via a HEAD request
+            • files from a GitHub release:
+              https://github.com/<login>/<repo>/releases/latest/download/<file>
+              https://github.com/<login>/<repo>/releases/download/<tag>/<file>
+                                                                → via the GitHub API
+            Other websites do not allow the browser to read their files (due to CORS),
+            so in those cases, {size} simply disappears—along with its accompanying " · ".
+
+    SHA-256 under the button (fillDownloadHashes):
+        • 'sha256' field in the link – enter it yourself (e.g., for files from the Downloads folder).
+        • File from a GitHub release – GitHub calculates the hash automatically (the 'digest' field in the API) 
+        for files uploaded from June 2025 onwards; for older files, enter the SHA-256 hash manually.
+   =======================================================================================================================
 */
+
+import { icon } from "./icons.js";
 
 const SEP = " · ";
 const cache = new Map();
@@ -39,7 +46,7 @@ export function formatSize(bytes) {
     let i = 0;
     while (value >= 1024 && i < units.length - 1) {
         value /= 1024;
-        i++;
+        ++i;
     }
     return `${value.toFixed(i === 0 || value >= 100 ? 0 : 1)} ${units[i]}`;
 }
@@ -59,17 +66,22 @@ export function fileSize(url) {
     return cache.get(url);
 }
 
+/** File from a GitHub release → its description from the API ({ name, size, digest }); any other address → null. */
+async function releaseAsset(url) {
+    const u = new URL(url, location.href);
+    const gh = u.hostname === "github.com" && u.pathname.match(/^\/([^/]+)\/([^/]+)\/releases\/(?:latest\/download|download\/([^/]+))\/([^/]+)$/);
+    if (!gh) return null;
+    const [, user, repo, tag, file] = gh;
+    const api = `https://api.github.com/repos/${user}/${repo}/releases/${tag ? "tags/" + tag : "latest"}`;
+    const release = await cachedJson(api);
+    return release?.assets?.find((a) => a.name === decodeURIComponent(file)) || null;
+}
+
 async function readSize(url) {
     const u = new URL(url, location.href);
 
-    const gh = u.hostname === "github.com" && u.pathname.match(/^\/([^/]+)\/([^/]+)\/releases\/(?:latest\/download|download\/([^/]+))\/([^/]+)$/);
-    if (gh) {
-        const [, user, repo, tag, file] = gh;
-        const api = `https://api.github.com/repos/${user}/${repo}/releases/${tag ? "tags/" + tag : "latest"}`;
-        const release = await cachedJson(api);
-        const asset = release?.assets?.find((a) => a.name === decodeURIComponent(file));
-        return asset ? asset.size : null;
-    }
+    const asset = await releaseAsset(url);
+    if (asset) return asset.size;
 
     if (u.origin === location.origin) {
         const res = await fetch(u, { method: "HEAD" });
@@ -91,7 +103,7 @@ async function cachedJson(url) {
     if (!res.ok) return null;
     const data = await res.json();
     try {
-        sessionStorage.setItem(key, JSON.stringify({ assets: data.assets.map(({ name, size }) => ({ name, size })) }));
+        sessionStorage.setItem(key, JSON.stringify({ assets: data.assets.map(({ name, size, digest }) => ({ name, size, digest })) }));
     } catch {}
     return data;
 }
@@ -113,3 +125,59 @@ export function fillDownloadNotes(root) {
         el.hidden = !text;
     });
 }
+
+/** SHA-256 of the file (64 characters, 0–9 and a–f) or null. The `sha256` field in the data takes precedence over the value from GitHub. */
+export async function fileHash(url, sha256) {
+    if (sha256) {
+        const hash = sha256.trim().toLowerCase();
+        if (/^[0-9a-f]{64}$/.test(hash)) return hash;
+        console.warn(`sha256 for "${url}" is not 64 hex characters – check what you pasted.`);
+        return null;
+    }
+    const asset = await releaseAsset(url).catch(() => null);
+    const digest = asset?.digest || "";
+    return digest.startsWith("sha256:") ? digest.slice(7) : null;
+}
+
+/** Populates the <div class="file-hash"> element below the buttons with a hash and a "Copy" option. If no hash is present, the container remains hidden. */
+export function fillDownloadHashes(root) {
+    root.querySelectorAll(".file-hash").forEach(async (el) => {
+        const hash = await fileHash(el.dataset.url, el.dataset.sha256);
+        if (!hash) return;
+        el.innerHTML = `
+        <span class="file-hash-label">SHA-256:</span>
+        <code title="${hash}">${hash.slice(0, 8)}…${hash.slice(-8)}</code>
+        <button type="button" class="hash-copy" data-copy="${hash}" aria-label="Copy SHA-256">${icon("copy", 14)}<span>Copy</span></button>`;
+        el.hidden = false;
+    });
+}
+
+/** Text to clipboard. The clipboard function does not work without HTTPS (or in older browsers) – in such cases, a hidden text field is used instead. */
+async function copyText(text) {
+    try {
+        await navigator.clipboard.writeText(text);
+    } catch {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.append(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+    }
+}
+
+// "Copy" next to the shortcut → full 64 characters to the clipboard, with "Copied" appearing briefly
+document.addEventListener("click", async (e) => {
+    const button = e.target.closest(".hash-copy");
+    if (!button) return;
+    await copyText(button.dataset.copy);
+    const label = button.querySelector("span");
+    button.classList.add("is-done");
+    label.textContent = "Copied";
+    setTimeout(() => {
+        button.classList.remove("is-done");
+        label.textContent = "Copy";
+    }, 1600);
+});

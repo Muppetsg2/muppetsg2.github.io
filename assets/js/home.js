@@ -5,8 +5,9 @@
 */
 
 import { entries, typeOf } from "./catalog.js";
+import { theses } from "../../data/theses.js";
 import { renderHeader, renderFooter, renderContacts } from "./layout.js";
-import { featuredCard, projectCard, libraryCard, tagButton } from "./cards.js";
+import { featuredCard, projectCard, libraryCard, tagButton, thesisCard } from "./cards.js";
 import { countTags, esc } from "./utils.js";
 import { icon } from "./icons.js";
 import { addCopyButtons } from "./code.js";
@@ -74,8 +75,17 @@ document.addEventListener("click", (e) => {
     }
 });
 
+// Diploma theses – "Theses" section. Empty list = section is hidden.
+function renderTheses() {
+    const list = document.getElementById("thesis-list");
+    if (!list) return;
+    list.innerHTML = theses.map((t) => thesisCard(t)).join("");
+    document.getElementById("theses").hidden = !theses.length;
+}
+
 renderHeader();
 renderFooter();
 renderContacts();
 renderProjects();
+renderTheses();
 addCopyButtons(); // "Copy" button on the code window in the hero
