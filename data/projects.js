@@ -28,10 +28,12 @@
             // kind: download | itch | web | source | store | external – chooses icon
             //       itch = page on itch.io, web = game playable in the browser (both get a quick button on the card)
             // primary: true – main button on the “Highlights” tab
-            // sha256: a file shortcut under a button, labeled "Copy"; files from a GitHub release get this automatically
+            // sha256: a file shortcut under the button, labeled "Copy" – only for files from other sites;
+            //         files from the Downloads section or from GitHub releases get this automatically
             // note may use:
             // - {ext} (".exe", from the url)
             // - {size} ("28.9 MB", read by the page itself – files on this site and GitHub release files: github.com/<user>/<repo>/releases/latest/download/<file>)
+            // - {version} = version, e.g., "v1.5.0" – only when using a permanent link from muppetsg2-downloads
             { label: "Android", note: "Google Play", url: "https://play.google.com/store/apps/details?id=com.companyName.GameId", kind: "store", primary: true },
             { label: "Windows 64-bit", note: ".exe · 30 MB", url: "downloads/ExeFile.exe", kind: "download", sha256: "1sadasddddsasq111" },
         ],
@@ -521,15 +523,13 @@ export const projects = [
                 note: "{ext} · {size}",
                 url: "downloads/Shooter 1.5.0 x64.exe",
                 kind: "download",
-                primary: true,
-                sha256: "1d8b7496a23c79cf7b281bd00de3ca7b9782a64b13f5d67efaf5e031b0b86372"
+                primary: true
             },
             {
                 label: "Windows 32-bit",
                 note: "{ext} · {size}",
                 url: "downloads/Shooter 1.5.0 x32.exe",
-                kind: "download",
-                sha256: "87095c5d3824df78a451328d5b1574f005cc7e95f23ed150ac6d626ea7ad83f0"
+                kind: "download"
             },
             { label: "Android", note: "Google Play", url: "https://play.google.com/store/apps/details?id=com.Muppetsg2.Shooter", kind: "store" }
         ],
@@ -609,11 +609,11 @@ export const projects = [
         cover: "assets/img/projects/the-wizards-cover.webp",
         trailer: "https://www.youtube.com/watch?v=xD1GqSaPBaw",
         links: [
-            { label: "Windows 64-bit", note: "{ext} · {size}", url: "downloads/TheWizards_3.4a_windows_x86_64.exe", kind: "download", primary: true },
-            { label: "Windows 32-bit", note: "{ext} · {size}", url: "downloads/TheWizards_3.4a_windows_x86.exe", kind: "download" },
-			{ label: "Windows arm64", note: "{ext} · {size}", url: "downloads/TheWizards_3.4a_windows_arm64.exe", kind: "download" },
-			{ label: "MacOS", note: "{ext} · {size}", url: "downloads/TheWizards_3.4a_macOS.tar.gz", kind: "download" },
-			{ label: "Linux 64-bit", note: "{ext} · {size}", url: "downloads/TheWizards_3.4a_linux_x86_64.tar.xz", kind: "download" },
+            { label: "Windows 64-bit", note: "{version} · {ext} · {size}", url: "https://muppetsg2.github.io/muppetsg2-downloads/get/the-wizards/windows-x86_64/", kind: "download", primary: true },
+            { label: "Windows 32-bit", note: "{version} · {ext} · {size}", url: "https://muppetsg2.github.io/muppetsg2-downloads/get/the-wizards/windows-x86/", kind: "download" },
+			{ label: "Windows arm64", note: "{version} · {ext} · {size}", url: "https://muppetsg2.github.io/muppetsg2-downloads/get/the-wizards/windows-arm64/", kind: "download" },
+			{ label: "MacOS", note: "{version} · {ext} · {size}", url: "https://muppetsg2.github.io/muppetsg2-downloads/get/the-wizards/macos/", kind: "download" },
+			{ label: "Linux 64-bit", note: "{version} · {ext} · {size}", url: "https://muppetsg2.github.io/muppetsg2-downloads/get/the-wizards/linux-x86_64/", kind: "download" },
             { label: "Android", note: "Google Play", url: "https://play.google.com/store/apps/details?id=com.MAIPA.INC.Muppetsg2Company.TheWizards", kind: "store" }
         ],
         info: {

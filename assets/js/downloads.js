@@ -16,10 +16,20 @@
             Other websites do not allow the browser to read their files (due to CORS),
             so in those cases, {size} simply disappears—along with its accompanying " · ".
 
-    SHA-256 under the button (fillDownloadHashes):
-        • 'sha256' field in the link – enter it yourself (e.g., for files from the Downloads folder).
-        • File from a GitHub release – GitHub calculates the hash automatically (the 'digest' field in the API) 
-        for files uploaded from June 2025 onwards; for older files, enter the SHA-256 hash manually.
+    A permanent link from the muppetsg2-downloads repository, e.g., https://muppetsg2.github.io/muppetsg2-downloads/get/shooter/windows-x86_64/
+    The page reads the corresponding `api/<application>.json` file and retrieves the latest file details:
+    - URL,
+    - {ext},
+    - {size},
+    - {version}, and
+    - SHA-256.
+    The button is then provided with the file's URL directly.
+    
+    SHA-256 under the button (fillDownloadHashes), in the following order:
+        • the `sha256` field in the link – entered manually (e.g., for a file hosted on another site)
+ ​​       • `data/hashes.json` – files from the `Downloads` folder; calculated by `tools/hashes.py` during deployment
+        • a file from a GitHub release – the hash is calculated automatically by GitHub (the `digest` field in the API)
+        applies to files uploaded from June 2025 onwards; for older files, enter the SHA-256 hash manually
    =======================================================================================================================
 */
 
@@ -77,8 +87,28 @@ async function releaseAsset(url) {
     return release?.assets?.find((a) => a.name === decodeURIComponent(file)) || null;
 }
 
+/* get/<application>/<platform>/ → { name, url, size, sha256, version } for the latest file, or null.
+The JSON for a single application is fetched once, even if it has multiple buttons. */
+const STABLE = /^(https?:\/\/[^/]+\/[^/]+\/)get\/([^/]+)\/([^/]+)\/?$/;
+const apiFiles = new Map();
+export function stableFile(url) {
+    const m = new URL(url, location.href).href.match(STABLE);
+    if (!m) return Promise.resolve(null);
+    const [, base, app, platform] = m;
+    const api = `${base}api/${app}.json`;
+    if (!apiFiles.has(api)) apiFiles.set(api, fetch(api).then((res) => (res.ok ? res.json() : null)).catch(() => null));
+        return apiFiles.get(api).then((data) => {
+            const file = data?.files?.[platform];
+            return file ? { ...file, version: data.version } : null;
+        }
+    );
+}
+
 async function readSize(url) {
     const u = new URL(url, location.href);
+
+    const stable = await stableFile(url);
+    if (stable) return stable.size;
 
     const asset = await releaseAsset(url);
     if (asset) return asset.size;
@@ -108,31 +138,61 @@ async function cachedJson(url) {
     return data;
 }
 
-/** The text is available immediately: {ext} is known right away, while {size} displays "…" until the value arrives */
+/** The text is available immediately: {ext} is known right away (with the exception of the permanent link), while {size} and {version} display "…" until the data arrives. */
 export function noteNow(note, url) {
-    return fillNote(note, { ext: fileExt(url), size: "…" });
+    return fillNote(note, { ext: fileExt(url), size: "…", version: "…" });
 }
 
-/** Finds all <small data-note> elements within `root` and populates {size} */
+/** It searches for all `<small data-note>` elements within `root` and populates `{size}` and `{version}` (as well as `{ext}` in the case of a permanent link). */
 export function fillDownloadNotes(root) {
     root.querySelectorAll("small[data-note]").forEach(async (el) => {
         const note = el.dataset.note;
         const url = el.dataset.url;
-        if (!note.includes("{size}")) return;
+        const stable = await stableFile(url);
+        if (!stable && !/\{(size|version)\}/.test(note)) return;
         const bytes = await fileSize(url);
-        const text = fillNote(note, { ext: fileExt(url), size: bytes ? formatSize(bytes) : "" });
+        const text = fillNote(note, {
+            ext: fileExt(stable ? stable.name : url),
+            size: bytes ? formatSize(bytes) : "",
+            version: stable ? "v" + stable.version : "",
+        });
         el.textContent = text;
         el.hidden = !text;
     });
 }
 
-/** SHA-256 of the file (64 characters, 0–9 and a–f) or null. The `sha256` field in the data takes precedence over the value from GitHub. */
+/** data/hashes.json – loaded once. If the file is missing (e.g., on a Live Server without the script), it defaults to an empty object. */
+let deployHashes;
+function loadHashes() {
+    deployHashes ??= fetch(new URL("../../data/hashes.json", import.meta.url))
+        .then((res) => (res.ok ? res.json() : {}))
+        .catch(() => ({}));
+    return deployHashes;
+}
+
+/** Link address → path from the site's root folder, like the keys in `hashes.json` ("Downloads/Gra x64.exe").
+    File from another site → `null`. */
+function sitePath(url) {
+    const root = new URL("../../", import.meta.url);
+    const u = new URL(url, location.href);
+    return u.href.startsWith(root.href) ? decodeURIComponent(u.pathname.slice(root.pathname.length)) : null;
+}
+
+/** SHA-256 of the file (64 characters, 0–9 and a–f) or null. Order: sha256 field from the data → hashes.json → GitHub. */
 export async function fileHash(url, sha256) {
     if (sha256) {
         const hash = sha256.trim().toLowerCase();
         if (/^[0-9a-f]{64}$/.test(hash)) return hash;
         console.warn(`sha256 for "${url}" is not 64 hex characters – check what you pasted.`);
         return null;
+    }
+    const stable = await stableFile(url);
+    if (stable) return stable.sha256 || null;
+
+    const path = sitePath(url);
+    if (path) {
+        const hashes = await loadHashes();
+        if (hashes[path]) return hashes[path];
     }
     const asset = await releaseAsset(url).catch(() => null);
     const digest = asset?.digest || "";
@@ -181,3 +241,12 @@ document.addEventListener("click", async (e) => {
         label.textContent = "Copy";
     }, 1600);
 });
+
+/** Buttons with a static link point to the address of the latest file—the download begins immediately, without any redirection. 
+    If the JSON fails to load, the static link remains, which also leads to the file. */
+export function resolveStableLinks(root) {
+    root.querySelectorAll("a.btn-download").forEach(async (a) => {
+        const file = await stableFile(a.getAttribute("href"));
+        if (file) a.href = file.url;
+    });
+}

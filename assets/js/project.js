@@ -14,7 +14,7 @@ import { icon, LINK_ICONS } from "./icons.js";
 import { esc, href, targetAttrs, parseVideo, thesisUrl } from "./utils.js";
 import { richText, inlineText } from "./richtext.js";
 import { showUpdated } from "./updated.js";
-import { noteNow, fillDownloadNotes, fillDownloadHashes } from "./downloads.js";
+import { noteNow, fillDownloadNotes, fillDownloadHashes, resolveStableLinks } from "./downloads.js";
 import { findTeam, teamUrl, teamLogo, personName } from "./teams.js";
 
 const id = new URLSearchParams(location.search).get("id");
@@ -196,6 +196,7 @@ function renderProject(p) {
 
     fillDownloadNotes(main);
     fillDownloadHashes(main);
+    resolveStableLinks(main);
     showUpdated(p.updated);
     addCopyButtons(main); // "Copy" buttons on the library examples
 }
