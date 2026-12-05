@@ -25,29 +25,30 @@
 */
 
 /*
-{
-    id: "my-online-game",
-    app: "My Online Game",
-    provider: "Marceli Antosik",
-    email: "muppetsg2@gmail.com",
-    effective: "2027-01-01",
-    pricing: "Free",
-    retention: "12 months",
-    summary: "the app stores your nickname and scores to show the online leaderboard.",
-    sections: {
-    information: {
-        text: ["The Application collects the nickname you choose and your scores."],
-        list: ["Nickname", "Scores and play time", "Anonymous crash reports"],
+    Template policy:
+    {
+        id: "my-online-game",
+        app: "My Online Game",
+        provider: "Marceli Antosik",
+        email: "muppetsg2@gmail.com",
+        effective: "2027-01-01",
+        pricing: "Free",
+        retention: "12 months",
+        summary: "the app stores your nickname and scores to show the online leaderboard.",
+        sections: {
+        information: {
+            text: ["The Application collects the nickname you choose and your scores."],
+            list: ["Nickname", "Scores and play time", "Anonymous crash reports"],
+        },
+        "how-collected": {
+            after: "information",
+            title: "How is the information collected?",
+            text: ["Scores are sent to our server when a level ends. Data is kept for {retention}."],
+        },
+        "third-parties": { text: ["Crash reports are processed by …"] },
+        security: { text: ["…"] },
+        },
     },
-    "how-collected": {
-        after: "information",
-        title: "How is the information collected?",
-        text: ["Scores are sent to our server when a level ends. Data is kept for {retention}."],
-    },
-    "third-parties": { text: ["Crash reports are processed by …"] },
-    security: { text: ["…"] },
-    },
-},
 */
 
 export const privacyPolicies = [

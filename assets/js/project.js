@@ -15,7 +15,7 @@ import { esc, href, targetAttrs, parseVideo, thesisUrl } from "./utils.js";
 import { richText, inlineText } from "./richtext.js";
 import { showUpdated } from "./updated.js";
 import { noteNow, fillDownloadNotes, fillDownloadHashes, resolveStableLinks } from "./downloads.js";
-import { findTeam, teamUrl, teamLogo, personName } from "./teams.js";
+import { findTeam, teamUrl, teamLogo, personName, avatar, kindChips } from "./teams.js";
 
 const id = new URLSearchParams(location.search).get("id");
 const project = findEntry(id); // a game, an app or a library
@@ -98,8 +98,8 @@ function renderProject(p) {
     const info = p.info
     ? `<dl class="info-table" id="project-info">${Object.entries(p.info)
         .map(([k, v]) => {
-          const value = k === "team" && teamPage ? `<a href="${teamUrl(teamPage)}">${esc(v)}</a>` : esc(v);
-          return `<div><dt>${esc(k)}</dt><dd>${value}</dd></div>`;
+            const value = k === "team" && teamPage ? `<a class="rich-link" href="${teamUrl(teamPage)}">${esc(v)}</a>` : esc(v);
+            return `<div><dt>${esc(k)}</dt><dd>${value}</dd></div>`;
         })
         .join("")}</dl>`
     : "";
@@ -131,13 +131,22 @@ function renderProject(p) {
 
     const team = p.role || p.team?.length || teamLink
     ? `<div class="panel">
-        ${p.role ? `<h2 class="panel-title">My role</h2><p>${esc(p.role)}</p>` : ""}
+        ${p.role ? `<h2 class="panel-title">My role</h2><p>${esc(p.role)}</p>${kindChips(p.roleKinds)}` : ""}
         ${p.team?.length || teamLink ? `<h2 class="panel-title">Team</h2>${teamLink}` : ""}
         ${
             p.team?.length
-            ? `<dl class="info-table is-plain">${p.team
-                .map((m) => `<div><dt>${personName(m.name)}</dt><dd>${esc(m.role)}</dd></div>`)
-                .join("")}</dl>`
+            ? `<ul class="crew">${p.team
+                .map(
+                    (m) => `<li>
+                        ${avatar(m.name, "is-small")}
+                        <div>
+                            <strong>${personName(m.name)}</strong>
+                            ${m.role ? `<p>${esc(m.role)}</p>` : ""}
+                            ${kindChips(m.kinds)}
+                        </div>
+                    </li>`
+                )
+                .join("")}</ul>`
             : ""
         }
         </div>`

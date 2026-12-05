@@ -8,13 +8,13 @@
 */
 
 /*
-    Template theses:
+    Template thesis:
     {
-        id: "master-thesis", // unique, no spaces – address: thesis.html?id=master-thesis
-        degree: "msc", // "msc" = master's thesis, "bsc" = engineering thesis
+        id: "master-thesis",     // unique, no spaces – address: thesis.html?id=master-thesis
+        degree: "msc",           // "msc" = master's thesis, "bsc" = engineering thesis
         title: "Some title",
-        titlePl: "Jakiś tytuł", // optionally – original title in Polish
-        year: "2026", // optional – year of defense, e.g., "2026"
+        titlePl: "Jakiś tytuł",  // optionally – original title in Polish
+        year: "2026",            // optional – year of defense, e.g., "2026"
         tags: ["Rendering", "Monte Carlo", "PSSMLT", "Path Tracing"],
         abstract: {
             // paragraphs similar to the 'description' field in projects.js; 'en' = site language, 'pl' = optional second tab
@@ -31,9 +31,9 @@
         },
         video: {
             // demo video from this page – the browser will pick the first format it is able to play
-            webm: "assets/video/engineering-thesis.webm", // AV1 – smaller file
-            mp4: "assets/video/engineering-thesis.mp4", // H.264 – for browsers without AV1
-            poster: "assets/img/theses/engineering-thesis.webp", // frame visible before playback
+            webm: "assets/video/engineering-thesis.webm",         // AV1 – smaller file
+            mp4: "assets/video/engineering-thesis.mp4",           // H.264 – for browsers without AV1
+            poster: "assets/img/theses/engineering-thesis.webp",  // frame visible before playback
             chapters: [
                 // Optional – [time, description]; buttons below the video jump to that point
                 ["0:00", "Input photo"],

@@ -8,6 +8,7 @@
    ===================================================================== */
 
 /*
+    Template skills category:
     {
         title: "Template Category",
         icon: "globe",                              // name from assets/js/icons.js

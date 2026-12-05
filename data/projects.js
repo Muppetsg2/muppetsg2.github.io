@@ -40,11 +40,13 @@
         // Table on the subpage – any key-value pair can be entered.
         // The "team" key links the project to the specified team and makes it appear on that team's page.
         info: { engine: "Unity", "version.pc": "1.5.0", "version.android": "1.5.9", team: "Cool Team Name" },
-        role: "",  // Optional, your role, e.g., "Gameplay Programmer" (leave empty if none)
+        role: "",                                // Optional, your role, e.g., "Gameplay Programmer" (leave empty if none)
+        roleKinds: ["gameplay", "game-design"],  // Optional – badges for your role: keys from data/roles.js
         team: [
             // Optional – the OTHER people on the team (you are already shown under "My role")
             // Role names: job titles ("Programmer", "Designer", "Artist"), "A & B" for two, "A, B & C" for more
-            { name: "Person 1", role: "Role 1" },
+            // Role kinds: badges for role: keys from data/roles.js
+            { name: "Person 1", role: "Role 1", kinds: ["gameplay"] },
         ],
         features: [
             // Optional – icon: name from assets/js/icons.js (optional), text may use **bold**, *italic*, [links](url)
@@ -92,11 +94,12 @@ export const projects = [
             team: "Ryba Team"
         },
         role: "Lead Programmer, Game Designer, VFX Artist & 3D Model Integration",
+        roleKinds: [ "gameplay", "ui", "game-design", "level-design", "ux-design", "vfx", "art-direction", "3d-integration" ],
         team: [
-            { name: "Grzegorz Ludziejewski", role: "Gameplay Programmer & VFX Artist" },
-            { name: "Jakub Rajczyk", role: "3D Artist" },
-            { name: "Magdalena Siuda", role: "3D Artist" },
-            { name: "Łukasz Śmieszek", role: "Gameplay Programmer & Music Curator" }
+            { name: "Grzegorz Ludziejewski", role: "Gameplay Programmer & VFX Artist", kinds: [ "gameplay", "vfx" ] },
+            { name: "Jakub Rajczyk", role: "3D Artist", kinds: [ "3d-art" ] },
+            { name: "Magdalena Siuda", role: "3D Artist", kinds: [ "3d-art" ] },
+            { name: "Łukasz Śmieszek", role: "Gameplay Programmer & Music Curator", kinds: [ "gameplay", "music" ] }
         ],
         features: [
             { title: "Pipe Puzzles", icon: "puzzle", text: "Connect pipes and other components correctly to build a working steam network." },
@@ -135,9 +138,10 @@ export const projects = [
             team: "Drop Table - 1"
         },
         role: "Art Lead, VFX Artist & Game Designer",
+        roleKinds: [ "gameplay", "art-direction", "vfx", "game-design" ],
         team: [
-            { name: "Patryk Antosik", role: "Player Movement & Animation Programmer" },
-            { name: "Bartłomiej Włodarski", role: "Planets Behaviour Programmer" }
+            { name: "Patryk Antosik", role: "Player Movement & Animation Programmer", kinds: [ "gameplay", "animation-programming", "ui" ] },
+            { name: "Bartłomiej Włodarski", role: "Planets Behaviour Programmer", kinds: [ "gameplay" ] }
         ],
         features: [
             { title: "Colour Matching", icon: "droplet", text: "Land only on planets that match your current colour. Grab colour changers and avoid the black planets." },
@@ -190,10 +194,11 @@ export const projects = [
             team: "Drop Table"
         },
         role: "In-Game Computer Programmer & Platform Compatibility Tester",
+        roleKinds: [ "gameplay", "compatibility-testing" ],
         team: [
-            { name: "Patryk Antosik", role: "Stamp Programmer & Physics Objects Technical Designer" },
-            { name: "Bartłomiej Włodarski", role: "Documents & Environment Programmer, Game Designer" },
-            { name: "Maja Ochmańska", role: "Game Designer, 2D Artist & 3D Artist" }
+            { name: "Patryk Antosik", role: "Stamp Programmer & Physics Objects Technical Designer", kinds: [ "gameplay", "physics" ] },
+            { name: "Bartłomiej Włodarski", role: "Documents & Environment Programmer, Game Designer", kinds: [ "gameplay", "game-design", "level-design" ] },
+            { name: "Maja Ochmańska", role: "Game Designer, 2D Artist & 3D Artist", kinds: [ "game-design", "2d-art", "3d-art" ] }
         ],
         features: [
             { title: "Hands-On Decisions", icon: "vr", text: "Stamp, shred, throw or drop documents through a trapdoor – every choice is a physical action in VR." },
@@ -232,10 +237,11 @@ export const projects = [
             team: "Psy Apokalipsy"
         },
         role: "Procedural Generation Programmer & Level Designer",
+        roleKinds: [ "procedural", "level-design" ],
         team: [
-            { name: "Patryk Antosik", role: "Game Designer & Gameplay Programmer" },
-            { name: "Mikołaj Kisiel", role: "AI Programmer" },
-            { name: "Konrad Karwowski", role: "2D Artist" }
+            { name: "Patryk Antosik", role: "Game Designer & Gameplay Programmer", kinds: [ "game-design", "gameplay" ] },
+            { name: "Mikołaj Kisiel", role: "AI Programmer", kinds: [ "ai" ] },
+            { name: "Konrad Karwowski", role: "2D Artist", kinds: [ "2d-art" ] }
         ],
         features: [
             { title: "Procedural Levels", icon: "dice", text: "Levels are procedurally generated, so every run is different." },
@@ -272,10 +278,11 @@ export const projects = [
             team: "Drop Table"
         },
         role: "UI Designer & Narrative System Programmer",
+        roleKinds: [ "ux-design", "narrative-system" ],
         team: [
-            { name: "Patryk Antosik", role: "Level Designer & Gameplay Programmer" },
-            { name: "Bartłomiej Włodarski", role: "Narrative Designer, Game Designer & Gameplay Programmer" },
-            { name: "Maja Ochmańska", role: "Game Designer & 2D Artist" }
+            { name: "Patryk Antosik", role: "Level Designer & Gameplay Programmer", kinds: [ "level-design", "gameplay" ] },
+            { name: "Bartłomiej Włodarski", role: "Narrative Designer, Game Designer & Gameplay Programmer", kinds: [ "game-design", "narrative-design", "gameplay" ] },
+            { name: "Maja Ochmańska", role: "Game Designer & 2D Artist", kinds: [ "game-design", "2d-art" ] }
         ],
         features: [
             { title: "Sign Mechanics", icon: "signpost", text: "Use signs to manipulate the environment and change how you move through the world." },
@@ -313,10 +320,11 @@ export const projects = [
             team: "Crab Club"
         },
         role: "UI Designer & Gameplay Programmer",
+        roleKinds: [ "ux-design", "gameplay" ],
         team: [
-            { name: "Patryk Antosik", role: "AI & Gameplay Programmer" },
-            { name: "Maciej Poncyleusz", role: "VFX Artist & Gameplay Programmer" },
-            { name: "Agata Granosik", role: "2D & 3D Artist" }
+            { name: "Patryk Antosik", role: "AI & Gameplay Programmer", kinds: [ "ai", "gameplay" ] },
+            { name: "Maciej Poncyleusz", role: "VFX Artist & Gameplay Programmer", kinds: [ "vfx", "gameplay" ] },
+            { name: "Agata Granosik", role: "2D & 3D Artist", kinds: [ "2d-art", "3d-art" ] }
         ],
         features: [
             { title: "Bubble Gun", icon: "bubbles", text: "Trap bugs inside giant bubbles and deliver them to the monster." },
@@ -338,7 +346,7 @@ export const projects = [
             "An area-control strategy game: you lead a band fighting rival teams for influence across a hex map, while a deity watches over you and protects your music.",
             "We built it in 4 months for courses at Lodz University of Technology – on Twin² Engine, a game engine we wrote ourselves in C++20."
         ],
-        tags: ["Custom Engine", "Strategy", "Endless Runner", "Team", "Windows", "C++", "OpenGL", "ZTGK"],
+        tags: [ "Custom Engine", "Strategy", "Endless Runner", "Team", "Windows", "C++", "OpenGL", "ZTGK" ],
         icon: "assets/img/projects/echoes-of-fame-icon.webp",
         cover: "assets/img/projects/echoes-of-fame-cover.webp",
         trailer: "https://vimeo.com/962661277",
@@ -356,12 +364,13 @@ export const projects = [
             team: "Twin²",
             "dev time": "4 months"
         },
-        role: "Code Quality & Testing Lead",
+        role: "Engine Programming, Water Shader, Code Quality & Testing Lead",
+        roleKinds: [ "engine", "gameplay", "testing", "shaders" ],
         team: [
-            { name: "Patryk Antosik", role: "AI & UI Programmer" },
-            { name: "Łukasz Gapiński", role: "Physics & Procedural Generation Programmer" },
-            { name: "Mateusz Gapiński", role: "Rendering Programmer" },
-            { name: "Maja Ochmańska", role: "2D & 3D Artist" }
+            { name: "Patryk Antosik", role: "AI & UI Programmer", kinds: [ "engine", "gameplay", "ui", "ai", "shaders" ] },
+            { name: "Łukasz Gapiński", role: "Physics & Procedural Generation Programmer", kinds: [ "engine", "gameplay", "physics", "procedural" ] },
+            { name: "Mateusz Gapiński", role: "Graphics Programmer", kinds: [ "engine", "gameplay", "graphics", "shaders", "lighting" ] },
+            { name: "Maja Ochmańska", role: "2D & 3D Artist", kinds: [ "2d-art", "3d-art" ] }
         ],
         features: [
             { title: "Object-Component Model", icon: "layers", text: "Unity-style GameObjects & components" },
@@ -436,11 +445,12 @@ export const projects = [
             team: "The Long Cat"
         },
         role: "UI Designer, Gameplay & Tools Programmer",
+        roleKinds: [ "ux-design", "gameplay", "tools" ],
         team: [
-            { name: "Patryk Antosik", role: "Gameplay & Tools Programmer" },
-            { name: "Jakub Biniek", role: "Game & Level Designer" },
-            { name: "Mateusz Rybicki", role: "Gameplay Programmer" },
-            { name: "Katarzyna Tyszka", role: "2D Artist" }
+            { name: "Patryk Antosik", role: "Gameplay & Tools Programmer", kinds: [ "gameplay", "tools" ] },
+            { name: "Jakub Biniek", role: "Game & Level Designer", kinds: [ "game-design", "level-design" ] },
+            { name: "Mateusz Rybicki", role: "Gameplay Programmer", kinds: [ "gameplay" ] },
+            { name: "Katarzyna Tyszka", role: "2D Artist", kinds: [ "2d-art" ] }
         ],
         features: [
             { title: "Wind Power", icon: "wind", text: "Harness the wind to move objects around and clear your path." },
@@ -478,8 +488,9 @@ export const projects = [
             team: "MAIPA.INC & Muppetsg2"
         },
         role: "UI Designer, VFX Artist & Data Curator",
+        roleKinds: [ "ux-design", "vfx", "data-curator" ],
         team: [
-            { name: "Patryk Antosik", role: "Game Designer & Gameplay Programmer" }
+            { name: "Patryk Antosik", role: "Game Designer & Gameplay Programmer", kinds: [ "game-design", "gameplay" ] }
         ],
         features: [
             { title: "Three Game Modes", icon: "users", text: "Enter names and pick, let the phone decide, or choose from celebrities." },
@@ -580,8 +591,9 @@ export const projects = [
             team: "MAIPA.INC & Muppetsg2"
         },
         role: "Level Designer, UI Designer & Google Play Games Integration",
+        roleKinds: [ "level-design", "ux-design", "platform-services" ],
         team: [
-            { name: "Patryk Antosik", role: "3D Artist & Gameplay Programmer" }
+            { name: "Patryk Antosik", role: "3D Artist & Gameplay Programmer", kinds: [ "gameplay", "3d-art" ] }
         ],
         features: [
             { title: "6 Spaceships", icon: "rocket", text: "Choose from 6 different spaceships." },
@@ -623,8 +635,9 @@ export const projects = [
             team: "MAIPA.INC & Muppetsg2"
         },
         role: "Level Designer, UI Designer, Game Porting Engineer & Google Play Games Integration",
+        roleKinds: [ "level-design", "ux-design", "porting", "platform-services" ],
         team: [
-            { name: "Patryk Antosik", role: "Game Designer & Gameplay Programmer" }
+            { name: "Patryk Antosik", role: "Game Designer & Gameplay Programmer", kinds: [ "game-design", "gameplay" ] }
         ],
         features: [
             { title: "Four Wizards", icon: "wand", text: "Play as one of four unique wizards." },
@@ -699,11 +712,13 @@ export const projects = [
             compiler: "MSVC · Visual Studio 2022",
             "CUDA toolkit": "13.1 recommended",
             output: "HDR",
+            team: "Study Team",
             license: "MIT"
         },
-        role: "Developer",
+        role: "Graphics & CUDA Programmer",
+        roleKinds: [ "graphics", "porting", "engine" ],
         team: [
-            { name: "Patryk Antosik", role: "Developer" }
+            { name: "Patryk Antosik", role: "Ray Tracing & Lighting Programmer", kinds: [ "graphics" ] }
         ],
         features: [
             { title: "GPU Ray Tracing", icon: "chip", text: "Ray tracing computations are executed on the GPU using CUDA, with configurable kernel execution and block sizes." },

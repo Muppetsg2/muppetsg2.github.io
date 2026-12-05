@@ -23,21 +23,66 @@
 
 export const teams = [
     {
-        id: "drop-table",
-        name: "Drop Table",
-        names: ["Drop Table", "Drop Table - 1"],
+        id: "lava-lamp-games",
+        name: "Lava Lamp Games",
+        names: [ "Lava Lamp Games", "Study Team", "MAIPA.INC & Muppetsg2" ],
         logo: "",
         description: [
             "A short description of the team - replace it with your own.",
         ],
     },
     {
-        id: "lava-lamp-games",
-        name: "Lava Lamp Games",
-        names: ["Lava Lamp Games", "MAIPA.INC & Muppetsg2"],
+        id: "the-long-cat",
+        name: "The Long Cat",
+        names: [ "The Long Cat" ],
         logo: "",
         description: [
             "A short description of the team - replace it with your own.",
         ],
-    }
+    },
+    {
+        id: "Twin-2",
+        name: "Twin²",
+        names: [ "Twin²" ],
+        logo: "",
+        description: [
+            "A short description of the team - replace it with your own.",
+        ],
+    },
+    {
+        id: "crab-club",
+        name: "Crab Club",
+        names: [ "Crab Club" ],
+        logo: "",
+        description: [
+            "A short description of the team - replace it with your own.",
+        ],
+    },
+    {
+        id: "drop-table",
+        name: "Drop Table",
+        names: [ "Drop Table", "Drop Table - 1" ],
+        logo: "",
+        description: [
+            "A short description of the team - replace it with your own.",
+        ],
+    },
+    {
+        id: "psy-apokalipsy",
+        name: "Psy Apokalipsy",
+        names: [ "Psy Apokalipsy" ],
+        logo: "",
+        description: [
+            "A short description of the team - replace it with your own.",
+        ],
+    },
+    {
+        id: "ryba",
+        name: "Ryba Team",
+        names: [ "Ryba Team" ],
+        logo: "",
+        description: [
+            "A short description of the team - replace it with your own.",
+        ],
+    },
 ];

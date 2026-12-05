@@ -25,6 +25,7 @@
   --black-gray: #241f2e;
   --light-black: #1a1722;
   --black: #100e16;
+  --light-blue: #9ecbff;
 
   /* ---------- Muppetsg2 Logo colorscheme ---------- */
   --yellow: #ffeb2a;
@@ -83,8 +84,17 @@
   --code-variable: var(--creamy);
   --code-function: #ff912a;
   --code-string: #a6e455;
-  --code-number: #9ecbff;
+  --code-number: var(--light-blue);
   --dot-red: #ff5f57;
   --dot-yellow: #febc2e;
   --dot-green: #28c840;
+
+  /* ---------- Role badges (data/roles.js) ---------- */
+  --kind-programming: var(--accent);
+  --kind-design: var(--accent-2);
+  --kind-art: light-dark(#1f6fb2, var(--light-blue));
+  --kind-vfx: light-dark(#7a3fd1, #c3a6ff);
+  --kind-audio: light-dark(#1d7a46, #b9f3c8);
+  --kind-qa: var(--muted);
+  --kind-data: light-dark(#0e7490, #67e8f9);
 }

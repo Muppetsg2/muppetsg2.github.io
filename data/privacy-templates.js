@@ -22,7 +22,7 @@
 */
 
 export const privacyTemplates = {
-  /* The application collects nothing */
+    /* The application collects nothing */
     "no-data": {
         summary: "the app does not collect, store or share any personal information. No account is needed.",
         tags: ["mobile app", "free"],
